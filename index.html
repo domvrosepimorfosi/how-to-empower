@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Πώς να Ενδυναμώσετε τα Παιδιά Όταν Δυσκολεύονται</title>
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: radial-gradient(1200px 800px at 10% 10%, #ffe27a 0%, #ffd1dc 30%, #b5e0ff 60%, #ffffff 100%);
+    --card: #ffffffee;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --shadow: 0 10px 24px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:var(--ink);
+    background:var(--bg) fixed;
+  }
+  .wrap{ max-width:1100px; margin:auto; padding:24px; }
+  header{
+    display:flex; align-items:center; gap:16px; justify-content:space-between; flex-wrap:wrap;
+    margin: 8px 0 20px;
+  }
+  .brand{ display:flex; align-items:center; gap:14px; }
+  .logo{
+    width:56px; height:56px; border-radius:18px; display:grid; place-items:center;
+    background: conic-gradient(from 180deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee, #84fab0, #ff9a9e);
+    box-shadow: var(--shadow); color:white; font-size:26px;
+  }
+  .title h1{ margin:0; font-size: clamp(22px, 3.2vw, 36px); font-weight:800; letter-spacing:.5px; line-height:1.1; }
+  .title p{ margin:4px 0 0; color:var(--muted); font-weight:600 }
+  .toggle{
+    display:flex; align-items:center; gap:10px; background:var(--card); padding:10px 14px; border-radius:999px;
+    box-shadow:var(--shadow);
+  }
+  .toggle button{
+    border:0; background:transparent; padding:8px 12px; border-radius:999px; font-weight:700; cursor:pointer;
+    transition:.2s transform, .2s background;
+  }
+  .toggle button.active{ background:#111827; color:#fff; transform:translateY(-1px); }
+
+  .grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:18px; }
+  .card{
+    background:var(--card); border-radius:var(--radius); padding:18px 18px 16px; box-shadow:var(--shadow);
+    position:relative; overflow:hidden;
+  }
+  .card:before{
+    content:""; position:absolute; inset:auto -30% 60% auto; width:250px; height:250px; border-radius:50%;
+    background: radial-gradient(closest-side, rgba(124,58,237,.18), transparent 65%); transform:rotate(12deg);
+  }
+  .topline{ display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  .badge{
+    background:#111827; color:#fff; padding:6px 12px; border-radius:999px; font-weight:800; font-size:12px; letter-spacing:.6px;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .step{ font-weight:800; color:#111827; font-size:18px; display:flex; align-items:center; gap:8px; }
+  .step i{ color:#7c3aed }
+  .emoji{ font-size:22px }
+  .card h3{ margin:8px 0 6px; font-size:20px }
+  .card p{ margin:0 0 8px; color:var(--muted) }
+  .card ul{ margin:8px 0 0 18px }
+  .card li{ margin:8px 0; }
+  footer{ text-align:center; margin:28px 0 10px; color:#374151; font-weight:600 }
+  .brandlink{ color:#111827; text-decoration:none; border-bottom:2px solid #11182722; padding-bottom:1px }
+
+  /* language visibility */
+  [data-lang]{ display:none }
+  [data-lang="el"]{ display:block } /* default */
+  .sr{ position:absolute; left:-9999px }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🎷</div>
+        <div class="title">
+          <h1 id="title"
+              data-el="Πώς να Ενδυναμώσετε τα Παιδιά Όταν Δυσκολεύονται"
+              data-en="How to Empower Children When They Struggle">
+              Πώς να Ενδυναμώσετε τα Παιδιά Όταν Δυσκολεύονται
+          </h1>
+          <p id="tagline"
+             data-el="Big Life Journal · 💬 Συναισθηματική ενσυναίσθηση · 🧠 Δεξιότητες ζωής · 💪 Αυτοπεποίθηση"
+             data-en="Big Life Journal · 💬 Empathy · 🧠 Life Skills · 💪 Confidence">
+             Big Life Journal · 💬 Συναισθηματική ενσυναίσθηση · 🧠 Δεξιότητες ζωής · 💪 Αυτοπεποίθηση
+          </p>
+        </div>
+      </div>
+
+      <div class="toggle" role="group" aria-label="Language toggle">
+        <span class="sr" id="langlabel">Επιλογή γλώσσας</span>
+        <button class="active" data-switch="el" aria-describedby="langlabel">🇬🇷 Ελληνικά</button>
+        <button data-switch="en" aria-describedby="langlabel">🇬🇧 English</button>
+      </div>
+    </header>
+
+    <!-- GREEK (default) -->
+    <section data-lang="el">
+      <div class="grid">
+        <article class="card">
+          <div class="topline">
+            <span class="badge"><i class="fa-solid fa-wave-square"></i> STEP 1</span>
+            <div class="step"><i class="fa-solid fa-ear-listen"></i>Ακούστε &amp; Δείξτε Ενσυναίσθηση <span class="emoji">🤝💛</span></div>
+          </div>
+          <p>Εξασκηθείτε στην ενεργητική ακρόαση όταν το παιδί μοιράζεται μαζί σας ένα πρόβλημα.</p>
+          <ul>
+            <li>Δώστε επιλογές 🧩</li>
+            <li>Επικυρώστε τα συναισθήματα του παιδιού 💬</li>
+            <li>Κάντε ανοιχτές ερωτήσεις ❓</li>
+            <li>Π.χ. «Τι νομίζεις ότι θα γινόταν αν δοκίμαζες ___;» 🧠</li>
+            <li>«Τι χρειάζεσαι από εμένα;» 🙋</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="topline">
+            <span class="badge"><i class="fa-solid fa-wave-square"></i> STEP 2</span>
+            <div class="step"><i class="fa-solid fa-face-smile-beam"></i>Γίνετε Πρότυπο Στάσης <span class="emoji">✨😌</span></div>
+          </div>
+          <p>Δείξτε πώς χειρίζεστε μια δυσκολία και πώς επιμένετε.</p>
+          <ul>
+            <li>Φράσεις όπως: «Είναι δύσκολο—χρειάζομαι διάλειμμα» ή «…θα συνεχίσω να προσπαθώ.» 💪</li>
+            <li>Ζητήστε βοήθεια για ιδέες λύσεων 🧠📝</li>
+            <li>Αποφύγετε σχόλια τύπου «Δεν μπορώ να το κάνω» 🚫</li>
+            <li>Εστιάστε στα θετικά: Τι μάθαμε; Βελτιωθήκαμε; Πώς νιώσαμε; 🌞</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="topline">
+            <span class="badge"><i class="fa-solid fa-wave-square"></i> STEP 3</span>
+            <div class="step"><i class="fa-solid fa-stars"></i>Κατάλληλες για Ηλικία Δραστηριότητες <span class="emoji">🧩🌟</span></div>
+          </div>
+          <p>Ενισχύστε αυτοπεποίθηση &amp; ικανότητα επιτρέποντας αυτόνομες εργασίες.</p>
+          <ul>
+            <li>Ντύσιμο 👕</li>
+            <li>Στρώσιμο κρεβατιού 🛏️</li>
+            <li>Μάζεμα παιχνιδιών 🧸</li>
+            <li>Προετοιμασία απλών φαγητών (δημητριακά, τοστ) 🍞🥣</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="topline">
+            <span class="badge"><i class="fa-solid fa-wave-square"></i> STEP 4</span>
+            <div class="step"><i class="fa-solid fa-trophy"></i>Υπενθυμίστε Παλιές Δυσκολίες &amp; Επιτεύγματα <span class="emoji">🏆⏳</span></div>
+          </div>
+          <p>Θυμίστε εργασίες που κάποτε ήταν δύσκολες και με τον χρόνο έγιναν ευκολότερες.</p>
+          <ul>
+            <li>Ποια είναι τα δυνατά σημεία του παιδιού; 💡</li>
+            <li>Πώς τα ανέπτυξε; 🌱</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="topline">
+            <span class="badge"><i class="fa-solid fa-wave-square"></i> STEP 5</span>
+            <div class="step"><i class="fa-solid fa-puzzle-piece"></i>Δεξιότητες Επίλυσης Προβλημάτων <span class="emoji">🧭🧠</span></div>
+          </div>
+          <p>Διδάξτε μια απλή διαδικασία:</p>
+          <ul>
+            <li>Βήμα 1: Τι νιώθω; 💖</li>
+            <li>Βήμα 2: Ποιο είναι το πρόβλημα; 🧐</li>
+            <li>Βήμα 3: Ποιες είναι οι λύσεις; 🧪</li>
+            <li>Βήμα 4: Τι θα συνέβαινε αν…? 🔮</li>
+            <li>Βήμα 5: Τι θα δοκιμάσω; 🚀</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="topline">
+            <span class="badge"><i class="fa-solid fa-wave-square"></i> STEP 6</span>
+            <div class="step"><i class="fa-solid fa-hand-holding-heart"></i>Πότε να Βοηθάτε <span class="emoji">🫶🛟</span></div>
+          </div>
+          <p>Επεμβαίνετε όταν:</p>
+          <ul>
+            <li>Υπάρχει ζήτημα ασφάλειας 🛑</li>
+            <li>Η εργασία δεν είναι αναπτυξιακά κατάλληλη 📏</li>
+            <li>Χρειάζεται πρώτα να μάθει συγκεκριμένη δεξιότητα 🎯</li>
+            <li>Έχει δοκιμάσει στρατηγικές &amp; επιμένει αλλά ακόμη δυσκολεύεται — δώστε καθοδήγηση, συζητήστε τι έμαθε, επαινέστε την πρόοδο 👏</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ENGLISH -->
+    <section data-lang="en">
+      <div class="grid">
+        <article class="card">
+          <div class="topline">
+            <span class="badge"><i class="fa-solid fa-wave-square"></i> STEP 1</span>
+            <div class="step"><i class="fa-solid fa-ear-listen"></i>Listen & Empathize <span class="emoji">🤝💛</span></div>
+          </div>
+          <p>Practice active listening when your child shares a problem.</p>
+          <ul>
+            <li>Provide choices 🧩</li>
+            <li>Validate your child’s feelings 💬</li>
+            <li>Ask open-ended questions ❓</li>
+            <li>e.g., “What do you think would happen if you tried ___?” 🧠</li>
+            <li>“What do you need from me?” 🙋</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="topline">
+            <span class="badge"><i class="fa-solid fa-wave-square"></i> STEP 2</span>
+            <div class="step"><i class="fa-solid fa-face-smile-beam"></i>Model the Attitude You Want to See <span class="emoji">✨😌</span></div>
+          </div>
+          <p>Show how you handle difficulty and keep trying.</p>
+          <ul>
+            <li>Use phrases like “This is hard—I need a break” or “I’m going to keep trying.” 💪</li>
+            <li>Ask your child to help brainstorm solutions 🧠📝</li>
+            <li>Avoid “I can’t do this.” 🚫</li>
+            <li>Focus on positives: What was learned? Did you improve? How did it feel? 🌞</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="topline">
+            <span class="badge"><i class="fa-solid fa-wave-square"></i> STEP 3</span>
+            <div class="step"><i class="fa-solid fa-stars"></i>Age-Appropriate Tasks <span class="emoji">🧩🌟</span></div>
+          </div>
+          <p>Boost confidence & capability by allowing independent, age-appropriate tasks.</p>
+          <ul>
+            <li>Getting dressed 👕</li>
+            <li>Making the bed 🛏️</li>
+            <li>Picking up toys 🧸</li>
+            <li>Preparing simple foods (cereal, toast) 🍞🥣</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="topline">
+            <span class="badge"><i class="fa-solid fa-wave-square"></i> STEP 4</span>
+            <div class="step"><i class="fa-solid fa-trophy"></i>Remind of Past Struggles & Wins <span class="emoji">🏆⏳</span></div>
+          </div>
+          <p>Recall tasks that were once hard and got easier with time.</p>
+          <ul>
+            <li>What are your child’s strengths? 💡</li>
+            <li>How did they grow them? 🌱</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="topline">
+            <span class="badge"><i class="fa-solid fa-wave-square"></i> STEP 5</span>
+            <div class="step"><i class="fa-solid fa-puzzle-piece"></i>Teach Problem-Solving Skills <span class="emoji">🧭🧠</span></div>
+          </div>
+          <p>Teach a simple process:</p>
+          <ul>
+            <li>Step 1: What am I feeling? 💖</li>
+            <li>Step 2: What’s the problem? 🧐</li>
+            <li>Step 3: What are the solutions? 🧪</li>
+            <li>Step 4: What would happen if…? 🔮</li>
+            <li>Step 5: What will I try? 🚀</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="topline">
+            <span class="badge"><i class="fa-solid fa-wave-square"></i> STEP 6</span>
+            <div class="step"><i class="fa-solid fa-hand-holding-heart"></i>Know When to Lend a Hand <span class="emoji">🫶🛟</span></div>
+          </div>
+          <p>Step in when:</p>
+          <ul>
+            <li>There’s a safety concern 🛑</li>
+            <li>A task isn’t developmentally appropriate 📏</li>
+            <li>A needed skill must be learned first 🎯</li>
+            <li>Your child has tried strategies and persevered but is still struggling — offer guidance, discuss learning, and praise effort/progress 👏</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>🎵✨ Devised by Panagiotis Domvros, English and Drama Teacher✨🎵</span>
+    </footer>
+  </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const buttons = document.querySelectorAll('.toggle button');
+  const sections = document.querySelectorAll('section[data-lang]');
+  const title = document.getElementById('title');
+  const tagline = document.getElementById('tagline');
+
+  function setLang(code){
+    sections.forEach(s => s.style.display = (s.dataset.lang === code) ? 'block' : 'none');
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.switch === code));
+    document.documentElement.setAttribute('lang', code);
+    // Update header texts
+    title.textContent = title.dataset[code];
+    tagline.textContent = tagline.dataset[code];
+    // Persist preference
+    try { localStorage.setItem('lang', code); } catch(e){}
+  }
+
+  // Wire up buttons
+  buttons.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.switch)));
+
+  // Default (Greek) or saved preference
+  const saved = (typeof localStorage !== 'undefined' && localStorage.getItem('lang')) || 'el';
+  setLang(saved);
+});
+</script>
+</body>
+</html>
